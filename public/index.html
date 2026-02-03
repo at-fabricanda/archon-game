@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Archon - Battle of Light and Dark</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- Menu Screen -->
+    <div id="menu" class="screen">
+      <h1>⚔️ ARCHON ⚔️</h1>
+      <h2>Battle of Light and Dark</h2>
+      <p class="subtitle">Enhanced Edition • 1983 Original Mechanics</p>
+      
+      <div class="menu-buttons">
+        <button id="aiBtn" class="ai-btn">🤖 Play vs AI</button>
+        <button id="createBtn">👥 Create Multiplayer Game</button>
+        <div class="join-section">
+          <input type="text" id="roomCode" placeholder="Room Code" maxlength="4">
+          <button id="joinBtn">Join Game</button>
+        </div>
+      </div>
+      
+      <div id="waitingMsg" class="hidden">
+        <p>Room Code: <span id="displayCode"></span></p>
+        <p>Share this code with your opponent!</p>
+        <p class="waiting-dots">Waiting for opponent<span class="dots"></span></p>
+      </div>
+      
+      <div class="rules-summary">
+        <h3>⚡ How to Play</h3>
+        <div class="rules-grid">
+          <div class="rule-item">
+            <strong>📍 Move</strong>
+            <p>Click piece, then click destination. Ground pieces move straight, flying pieces move freely.</p>
+          </div>
+          <div class="rule-item">
+            <strong>⚔️ Combat</strong>
+            <p>Attack by moving onto enemy piece. Real-time arena battle! WASD to move, SPACE to attack.</p>
+          </div>
+          <div class="rule-item">
+            <strong>🏆 Win</strong>
+            <p>Capture all 5 Power Points, eliminate all enemies, or slay the enemy leader (Wizard/Sorceress).</p>
+          </div>
+          <div class="rule-item">
+            <strong>🌓 Luminosity</strong>
+            <p>Board squares cycle light↔dark. Combat on your color gives HP bonus!</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="piece-guide">
+        <h3>📜 Pieces (18 per side)</h3>
+        <div class="pieces-row">
+          <div class="side-col">
+            <h4>☀️ Light</h4>
+            <div class="piece-list">
+              <span title="Wizard - Fireball, Teleport">🧙 Wizard</span>
+              <span title="Djinni - Whirlwind, Flying">🌪️ Djinni</span>
+              <span title="Phoenix - Explosion, Flying">🔥 Phoenix</span>
+              <span title="Unicorn - Energy Bolt">🦄 Unicorn ×2</span>
+              <span title="Golem - Boulder, Slow">🗿 Golem ×2</span>
+              <span title="Valkyrie - Magic Spear, Flying">⚔️ Valkyrie ×2</span>
+              <span title="Archer - Arrow, Fast">🏹 Archer ×2</span>
+              <span title="Knight - Sword, Melee">🐴 Knight ×7</span>
+            </div>
+          </div>
+          <div class="side-col">
+            <h4>🌙 Dark</h4>
+            <div class="piece-list">
+              <span title="Sorceress - Lightning, Teleport">🧙‍♀️ Sorceress</span>
+              <span title="Dragon - Fire Breath, Flying">🐉 Dragon</span>
+              <span title="Shapeshifter - Copies enemy, Flying">👁️ Shapeshifter</span>
+              <span title="Basilisk - Eye Beam">🐍 Basilisk ×2</span>
+              <span title="Troll - Boulder, Slow">👹 Troll ×2</span>
+              <span title="Banshee - Scream, Flying">👻 Banshee ×2</span>
+              <span title="Manticore - Tail Quills">🦁 Manticore ×2</span>
+              <span title="Goblin - Club, Melee">👺 Goblin ×7</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Game Screen -->
+    <div id="game" class="screen hidden">
+      <div class="game-header">
+        <div id="turnInfo">Light's Turn</div>
+        <div class="game-stats">
+          <span id="powerPoints">Power Points: ☀️ 0 | 🌙 0</span>
+          <span id="luminosity">Luminosity: Neutral</span>
+        </div>
+        <div id="playerSide"></div>
+        <div id="aiIndicator" class="hidden">🤖 vs AI</div>
+      </div>
+      
+      <div class="game-area">
+        <canvas id="gameCanvas" width="540" height="540"></canvas>
+        
+        <div class="board-legend">
+          <div class="legend-item">
+            <span class="legend-color pp"></span> Power Point
+          </div>
+          <div class="legend-item">
+            <span class="legend-color light"></span> Light Square
+          </div>
+          <div class="legend-item">
+            <span class="legend-color dark"></span> Dark Square
+          </div>
+          <div class="legend-item">
+            <span class="legend-icon">✦</span> = Flying
+          </div>
+        </div>
+      </div>
+      
+      <!-- Combat Overlay -->
+      <div id="combatOverlay" class="hidden">
+        <div class="combat-container">
+          <h3>⚔️ COMBAT! ⚔️</h3>
+          <canvas id="combatCanvas" width="500" height="400"></canvas>
+          <div id="combatInfo"></div>
+        </div>
+      </div>
+      
+      <!-- Victory Overlay -->
+      <div id="victoryOverlay" class="hidden">
+        <div class="victory-container">
+          <div id="victoryText"></div>
+          <button id="playAgainBtn">Play Again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <script src="game.js"></script>
+</body>
+</html>
