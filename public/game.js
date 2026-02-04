@@ -9,25 +9,25 @@ const COMBAT_HEIGHT = 400;
 // ============ PIECE DEFINITIONS ============
 
 const PIECE_DATA = {
-  // Light Side - 18 pieces
-  wizard:    { name: 'Wizard', symbol: '🧙', color: '#ffd700', life: 15, speed: 3, flying: false, teleport: true, weapon: 'fireball', force: 10, interval: 500, range: 200, projSpeed: 5, projColor: '#ff6600', moveRange: 3 },
-  djinni:    { name: 'Djinni', symbol: '🌪️', color: '#87ceeb', life: 15, speed: 4, flying: true, teleport: false, weapon: 'whirlwind', force: 9, interval: 400, range: 160, projSpeed: 6, projColor: '#00bfff', moveRange: 4 },
-  phoenix:   { name: 'Phoenix', symbol: '🔥', color: '#ff4500', life: 12, speed: 5, flying: true, teleport: false, weapon: 'explosion', force: 11, interval: 600, range: 120, projSpeed: 4, projColor: '#ff8800', moveRange: 4 },
-  unicorn:   { name: 'Unicorn', symbol: '🦄', color: '#da70d6', life: 13, speed: 4, flying: false, teleport: false, weapon: 'energyBolt', force: 7, interval: 350, range: 180, projSpeed: 7, projColor: '#da70d6', moveRange: 3 },
-  golem:     { name: 'Golem', symbol: '🗿', color: '#8b7355', life: 20, speed: 2, flying: false, teleport: false, weapon: 'boulder', force: 12, interval: 800, range: 150, projSpeed: 3, projColor: '#6b4423', moveRange: 2 },
-  valkyrie:  { name: 'Valkyrie', symbol: '⚔️', color: '#c0c0c0', life: 10, speed: 5, flying: true, teleport: false, weapon: 'magicSpear', force: 8, interval: 400, range: 170, projSpeed: 6, projColor: '#e0e0ff', moveRange: 3 },
-  archer:    { name: 'Archer', symbol: '🏹', color: '#90ee90', life: 8, speed: 4, flying: false, teleport: false, weapon: 'arrow', force: 5, interval: 300, range: 220, projSpeed: 8, projColor: '#8b4513', moveRange: 3 },
-  knight:    { name: 'Knight', symbol: '🐴', color: '#dda0dd', life: 10, speed: 3, flying: false, teleport: false, weapon: 'sword', force: 6, interval: 250, range: 40, projSpeed: 0, projColor: '#c0c0c0', moveRange: 3 },
+  // Light Side (Teal) - 18 pieces
+  wizard:    { name: 'Wizard', symbol: '🧙', color: '#00CED1', life: 15, speed: 3, flying: false, teleport: true, weapon: 'fireball', force: 10, interval: 500, range: 200, projSpeed: 5, projColor: '#00FFFF', moveRange: 3 },
+  djinni:    { name: 'Djinni', symbol: '🌪️', color: '#20B2AA', life: 15, speed: 4, flying: true, teleport: false, weapon: 'whirlwind', force: 9, interval: 400, range: 160, projSpeed: 6, projColor: '#40E0D0', moveRange: 4 },
+  phoenix:   { name: 'Phoenix', symbol: '🔥', color: '#48D1CC', life: 12, speed: 5, flying: true, teleport: false, weapon: 'explosion', force: 11, interval: 600, range: 120, projSpeed: 4, projColor: '#00FFFF', moveRange: 4 },
+  unicorn:   { name: 'Unicorn', symbol: '🦄', color: '#5F9EA0', life: 13, speed: 4, flying: false, teleport: false, weapon: 'energyBolt', force: 7, interval: 350, range: 180, projSpeed: 7, projColor: '#7FFFD4', moveRange: 3 },
+  golem:     { name: 'Golem', symbol: '🗿', color: '#008B8B', life: 20, speed: 2, flying: false, teleport: false, weapon: 'boulder', force: 12, interval: 800, range: 150, projSpeed: 3, projColor: '#2F4F4F', moveRange: 2 },
+  valkyrie:  { name: 'Valkyrie', symbol: '⚔️', color: '#40E0D0', life: 10, speed: 5, flying: true, teleport: false, weapon: 'magicSpear', force: 8, interval: 400, range: 170, projSpeed: 6, projColor: '#AFEEEE', moveRange: 3 },
+  archer:    { name: 'Archer', symbol: '🏹', color: '#66CDAA', life: 8, speed: 4, flying: false, teleport: false, weapon: 'arrow', force: 5, interval: 300, range: 220, projSpeed: 8, projColor: '#2E8B57', moveRange: 3 },
+  knight:    { name: 'Knight', symbol: '🐴', color: '#008080', life: 10, speed: 3, flying: false, teleport: false, weapon: 'sword', force: 6, interval: 250, range: 40, projSpeed: 0, projColor: '#20B2AA', moveRange: 3 },
   
-  // Dark Side - 18 pieces
-  sorceress: { name: 'Sorceress', symbol: '🧙‍♀️', color: '#9932cc', life: 15, speed: 3, flying: false, teleport: true, weapon: 'lightning', force: 10, interval: 500, range: 200, projSpeed: 10, projColor: '#00ffff', moveRange: 3 },
-  dragon:    { name: 'Dragon', symbol: '🐉', color: '#8b0000', life: 18, speed: 4, flying: true, teleport: false, weapon: 'fireBreath', force: 11, interval: 550, range: 160, projSpeed: 5, projColor: '#ff4400', moveRange: 4 },
-  shapeshifter: { name: 'Shapeshifter', symbol: '👁️', color: '#4b0082', life: 14, speed: 4, flying: true, teleport: false, weapon: 'morph', force: 8, interval: 400, range: 150, projSpeed: 6, projColor: '#9400d3', moveRange: 4 },
-  basilisk:  { name: 'Basilisk', symbol: '🐍', color: '#556b2f', life: 13, speed: 3, flying: false, teleport: false, weapon: 'eyeBeam', force: 9, interval: 400, range: 180, projSpeed: 7, projColor: '#00ff00', moveRange: 3 },
-  troll:     { name: 'Troll', symbol: '👹', color: '#8b4513', life: 20, speed: 2, flying: false, teleport: false, weapon: 'boulder', force: 12, interval: 800, range: 150, projSpeed: 3, projColor: '#6b4423', moveRange: 2 },
-  banshee:   { name: 'Banshee', symbol: '👻', color: '#4169e1', life: 10, speed: 5, flying: true, teleport: false, weapon: 'scream', force: 8, interval: 400, range: 160, projSpeed: 6, projColor: '#e6e6fa', moveRange: 3 },
-  manticore: { name: 'Manticore', symbol: '🦁', color: '#dc143c', life: 12, speed: 4, flying: false, teleport: false, weapon: 'tailQuills', force: 7, interval: 350, range: 180, projSpeed: 7, projColor: '#8b0000', moveRange: 3 },
-  goblin:    { name: 'Goblin', symbol: '👺', color: '#2e8b57', life: 8, speed: 4, flying: false, teleport: false, weapon: 'club', force: 5, interval: 250, range: 40, projSpeed: 0, projColor: '#654321', moveRange: 3 }
+  // Dark Side (Purple) - 18 pieces
+  sorceress: { name: 'Sorceress', symbol: '🧙‍♀️', color: '#8B008B', life: 15, speed: 3, flying: false, teleport: true, weapon: 'lightning', force: 10, interval: 500, range: 200, projSpeed: 10, projColor: '#DA70D6', moveRange: 3 },
+  dragon:    { name: 'Dragon', symbol: '🐉', color: '#6A0DAD', life: 18, speed: 4, flying: true, teleport: false, weapon: 'fireBreath', force: 11, interval: 550, range: 160, projSpeed: 5, projColor: '#9400D3', moveRange: 4 },
+  shapeshifter: { name: 'Shapeshifter', symbol: '👁️', color: '#4B0082', life: 14, speed: 4, flying: true, teleport: false, weapon: 'morph', force: 8, interval: 400, range: 150, projSpeed: 6, projColor: '#9932CC', moveRange: 4 },
+  basilisk:  { name: 'Basilisk', symbol: '🐍', color: '#800080', life: 13, speed: 3, flying: false, teleport: false, weapon: 'eyeBeam', force: 9, interval: 400, range: 180, projSpeed: 7, projColor: '#BA55D3', moveRange: 3 },
+  troll:     { name: 'Troll', symbol: '👹', color: '#5D3FD3', life: 20, speed: 2, flying: false, teleport: false, weapon: 'boulder', force: 12, interval: 800, range: 150, projSpeed: 3, projColor: '#483D8B', moveRange: 2 },
+  banshee:   { name: 'Banshee', symbol: '👻', color: '#9370DB', life: 10, speed: 5, flying: true, teleport: false, weapon: 'scream', force: 8, interval: 400, range: 160, projSpeed: 6, projColor: '#E6E6FA', moveRange: 3 },
+  manticore: { name: 'Manticore', symbol: '🦁', color: '#7B68EE', life: 12, speed: 4, flying: false, teleport: false, weapon: 'tailQuills', force: 7, interval: 350, range: 180, projSpeed: 7, projColor: '#8A2BE2', moveRange: 3 },
+  goblin:    { name: 'Goblin', symbol: '👺', color: '#663399', life: 8, speed: 4, flying: false, teleport: false, weapon: 'club', force: 5, interval: 250, range: 40, projSpeed: 0, projColor: '#9932CC', moveRange: 3 }
 };
 
 // Power point locations
@@ -267,7 +267,7 @@ class ArchonGame {
         // Power point indicator
         const isPP = POWER_POINTS.some(p => p.x === x && p.y === y);
         if (isPP) {
-          ctx.strokeStyle = '#ffd700';
+          ctx.strokeStyle = '#00CED1';
           ctx.lineWidth = 3;
           ctx.strokeRect(x * CELL_SIZE + 2, y * CELL_SIZE + 2, CELL_SIZE - 4, CELL_SIZE - 4);
           
@@ -627,7 +627,7 @@ class ArchonGame {
     
     // Arena border with glow
     const lum = this.getLuminosity(state.targetX, state.targetY);
-    ctx.strokeStyle = lum > 0 ? '#ffd700' : lum < 0 ? '#9932cc' : '#888';
+    ctx.strokeStyle = lum > 0 ? '#00CED1' : lum < 0 ? '#8B008B' : '#888';
     ctx.lineWidth = 4;
     ctx.strokeRect(10, 10, COMBAT_WIDTH - 20, COMBAT_HEIGHT - 20);
     
@@ -697,7 +697,7 @@ class ArchonGame {
       ctx.arc(fighter.cx, fighter.cy, 28, 0, Math.PI * 2);
       ctx.fillStyle = data.color;
       ctx.fill();
-      ctx.strokeStyle = fighter.side === 'light' ? '#ffd700' : '#9932cc';
+      ctx.strokeStyle = fighter.side === 'light' ? '#00CED1' : '#8B008B';
       ctx.lineWidth = 3;
       ctx.stroke();
       
